@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: #06070b;
+    font-family: 'Rajdhani', system-ui, -apple-system, sans-serif;
+    overscroll-behavior: none;
+  }
+}
+
+.font-display {
+  font-family: 'Chakra Petch', sans-serif;
+}
+
+.font-arcade {
+  font-family: 'Teko', sans-serif;
+}
+
+/* Skewed Tekken-style HUD bars */
+.skew-left {
+  transform: skewX(-18deg);
+}
+
+.skew-right {
+  transform: skewX(18deg);
+}
+
+.unskew-left {
+  transform: skewX(18deg);
+}
+
+.unskew-right {
+  transform: skewX(-18deg);
+}
+
+/* Subtle CRT / broadcast mesh overlay */
+.arcade-grid-bg {
+  background-image:
+    radial-gradient(circle at 50% 20%, rgba(220, 38, 38, 0.14), transparent 55%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
+}
+
+@keyframes pulse-rage {
+  0%, 100% {
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.75), inset 0 0 8px rgba(251, 191, 36, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 26px rgba(251, 146, 60, 1), inset 0 0 14px rgba(254, 240, 138, 0.9);
+  }
+}
+
+.animate-rage {
+  animation: pulse-rage 0.85s ease-in-out infinite;
+}
+
+@keyframes slam-in {
+  0% {
+    opacity: 0;
+    transform: scale(2.2) skewX(-10deg);
+    filter: blur(6px);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.95) skewX(-10deg);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) skewX(-10deg);
+  }
+}
+
+.animate-slam {
+  animation: slam-in 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes float-up {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px) scale(1.08);
+  }
+}
+
+.animate-callout {
+  animation: float-up 0.9s ease-out forwards;
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.7);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(239, 68, 68, 0.55);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(239, 68, 68, 0.85);
+}
+
+/* 7D Hyper-Dimensional Graphics Mode */
+.seven-d-canvas {
+  filter: saturate(1.35) contrast(1.07);
+}
+
+.seven-d-preview {
+  filter: saturate(1.4) contrast(1.1);
+}
+
+.seven-d-screen-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.028) 0px,
+      rgba(255, 255, 255, 0.028) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    conic-gradient(
+      from 0deg at 50% 50%,
+      rgba(34, 211, 238, 0.055),
+      rgba(244, 114, 182, 0.055),
+      rgba(251, 191, 36, 0.045),
+      rgba(34, 211, 238, 0.055)
+    );
+  mix-blend-mode: screen;
+  animation: seven-d-hue 14s linear infinite;
+}
+
+.seven-d-screen-overlay::after {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    112deg,
+    transparent 43%,
+    rgba(255, 255, 255, 0.07) 50%,
+    transparent 57%
+  );
+  animation: seven-d-sweep 6s linear infinite;
+}
+
+@keyframes seven-d-hue {
+  from { filter: hue-rotate(0deg); }
+  to { filter: hue-rotate(360deg); }
+}
+
+@keyframes seven-d-sweep {
+  from { transform: translateX(-55%); }
+  to { transform: translateX(55%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seven-d-screen-overlay,
+  .seven-d-screen-overlay::after {
+    animation: none;
+  }
+}
